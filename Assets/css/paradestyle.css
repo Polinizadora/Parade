@@ -1,0 +1,207 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ebe5d9;
+}
+
+h1 {
+    font-family: "Monsieur La Doulaise", cursive;
+    font-weight: 400;
+    font-style: normal;
+    color: #ebe5d9;
+    font-size: 200;
+}
+
+h2 {
+    font-family: "Playfair Display", serif;
+    font-optical-sizing: auto;
+    font-weight: 400;
+}
+
+p {
+    font-family: "Elms Sans", sans-serif;
+    font-optical-sizing: auto;
+}
+
+header {
+    position: fixed;
+    padding: 12px 28px 12px 28px;
+    width: 100%;
+    display: flex;
+    z-index: 10;
+}
+
+header:not(.index-header) {
+    background: linear-gradient(to bottom, #773A3D -5%, #ebe5d900);
+}
+
+.icon {
+    width: 26px;
+    height: 26px;
+    color: #ffffff;
+}
+
+.account-icon {
+    margin-left: auto;
+}
+
+.side-menu {
+    position: fixed;
+    top: 0;
+    left: -250px; /* hidden by default */
+    width: 250px;
+    height: 100vh;
+    background: #773A3D;
+    padding: 40px 20px;
+    transition: left 0.3s ease;
+    z-index: 1000;
+}
+
+ul {
+    list-style-type: none;    
+}
+
+.side-menu.open {
+    left: 0; /* slide in */
+}
+
+.side-menu a {
+    color: white;
+    font-family: "Elms Sans", sans-serif;
+    font-optical-sizing: auto;
+    text-decoration: none;
+    font-size: 18px;
+    display: block;
+    margin-bottom: 20px;
+}
+
+.menu-back {
+    float: right;
+}
+
+.hero {
+    background:linear-gradient(to bottom, rgba(235, 229, 217, 0) 50%, rgba(235, 229, 217, 1) 100% ), url(../img/heroImage.jpg);
+    height: 100vh;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    padding: 60px 0;
+}
+
+.hero-text {
+    position: absolute;
+    top: 60px;
+    right: 15%;
+}
+
+.launch {
+    position: absolute;
+    align-self: flex-end;
+    left: 5%;
+    bottom: 15px;
+}
+
+.launch img {
+    width: 370px;
+}
+
+.pack {
+    position: absolute;
+    align-self: flex-end;
+    right: 10%;
+    bottom: 25px;
+    display : flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.pack img {
+    width: 370px;
+}
+
+.pack p {
+    color: #292525;
+    width: 260px;
+    font-size: 20px;
+}
+
+.latest-products {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 150px 0;
+}
+
+.products-case {
+    display:flex;
+    flex-direction: row;
+    padding-top: 70px;
+    gap: 50px;   
+    margin-bottom: 50px; 
+}
+
+.perfume {
+    width: 280px;
+    height: 250px;
+    border-radius: 10%;
+    box-shadow: 2px 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px 30px 20px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.perfume img {
+    height: 150px;
+    width: auto;
+    object-fit: contain;
+}
+
+.perfume p {
+    left: 10px;
+}
+
+.see-more{
+    border: 1px solid #292525;
+    padding: 10px 15px 10px 15px;
+    border-radius: 20px;
+}
+
+.footer {
+    height: 450px;
+    background-image: url(../img/Copilot_20260725_2328432.png);
+    background-repeat: no-repeat;
+    background-position: bottom center;
+    background-size: cover;
+    display: flex;
+    align-items: flex-end;
+    padding: 15% 15% 5% 15%;
+}
+
+.policies {
+    color: white;
+}
+
+.socials {
+    margin-left: auto;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* Catalogue page */
+.catalogue, .account, .product {
+    padding: 100px;
+}
+
+.product-image {
+    height: 150px;
+    width: auto;
+}

@@ -7,7 +7,6 @@ $sql = "SELECT * FROM products";
 // Run a query
 $result = $conn->query($sql);
 
-
 ?>
 <!DOCTYPE html>
 <html lang="en">

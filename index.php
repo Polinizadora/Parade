@@ -52,16 +52,16 @@ $conn = getConnection();
     <!-- Hero image that shows the logo and presents the latest perfume and pack that comes with it -->
     <section class="hero">
         <section class="container">
-        <h1 class="hero-text mt-4">Parade</h1>
-    
-        <section class="launch">
-            <a href="product.php"><img src="Assets/img/perfumeLaunche.png" alt="Latest perfume"></a>
-            
-        </section>
-        <section class="pack">
-            <img src="Assets/img/987d1e4e9d68d39014f53c700341644e.png" alt="perfume and lotion pack">
-            <p>Indulge in a soothing blend of comfort and fragrance, where silky hydration meets the delicate charm of your newest scent.</p>
-        </section>
+            <h1 class="hero-text mt-4">Parade</h1>
+        
+            <section class="launch">
+                <a href="product.php"><img src="Assets/img/perfumeLaunche.png" alt="Latest perfume"></a>
+                
+            </section>
+            <section class="pack">
+                <img src="Assets/img/987d1e4e9d68d39014f53c700341644e.png" alt="perfume and lotion pack">
+                <p>Indulge in a soothing blend of comfort and fragrance, where silky hydration meets the delicate charm of your newest scent.</p>
+            </section>
 
         </section>
     </section>

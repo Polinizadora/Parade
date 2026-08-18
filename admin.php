@@ -2,9 +2,9 @@
 require_once 'configFile.php';
 $conn = getConnection();
 
-$sql = "SELECT * FROM products, accounts";
-$result = $conn->query($sql);
-$accounts = $result->fetch_assoc();
+
+$products = $conn->query("SELECT * FROM products");
+$accounts = $conn->query("SELECT * FROM accounts");
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,9 +29,22 @@ $accounts = $result->fetch_assoc();
     <link rel="stylesheet" href="Assets/css/paradestyle.css">
 </head>
 <body>
-    <section>
-        <p><?= $accounts['accountEmail'] ?></p>
-    </section>
+    <p>Add a product</p>
+    <form method="POST" action="admin.php">
+        <label>Name:</label>
+        <input type="text" name="productName">
+        <label>Size:</label>
+        <input type="text" name="productSize">
+        <label>Price:<label>
+        <input type="number" name="productPrice"><br>
+        <label>Description:</label>
+        <textarea name="productDescription" rows="3" cols="40"></textarea>
+        <label>Ingredients:</label>
+        <textarea name="productIngredients" rows="3" cols="40"></textarea><br>
+        <label>Image:</label>
+        <input type="file" name="productImage"><br>
+        <input type="submit" name="submit">
+    </form>
 
 
 <script src="Assets/script/paradescript.js"></script>

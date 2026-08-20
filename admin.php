@@ -5,6 +5,33 @@ $conn = getConnection();
 
 $products = $conn->query("SELECT * FROM products");
 $accounts = $conn->query("SELECT * FROM accounts");
+
+// Adding the product to the database
+if($_SERVER["REQUEST_METHOD"] === "POST"){
+    $name = $_POST['productName'];
+    $size = $_POST['productSize'];
+    $price = $_POST['productPrice'];
+    $description = $_POST['productDescription'];
+
+    // File upload
+    $imageName = $_FILES['productImage']['name'];
+    $imageTmp = $_FILES['productImage']['tmp_name'];
+
+    // Move image to your folder
+    move_uploaded_file($imageTmp, "Assets/img/" . $imageName);
+
+    $sql = "INSERT INTO products(productName, productSize, productPrice, productDescription, productIngredients, productImage)
+    VALUES(?,?,?,?,?,?)";
+
+    $stmt = $conn -> prepare($sql);
+    $stmt -> bind_param("ssdsss", $name, $size, $price, $description, $ingredients, $imageName);
+
+    if ($stmt->execute()) {
+        echo "<p class='text-success'> Added successfully. </p>";
+    } else {
+        echo "<p class='text-danger'> Error: " . $stmt->error . "</p>";
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -29,21 +56,40 @@ $accounts = $conn->query("SELECT * FROM accounts");
     <link rel="stylesheet" href="Assets/css/paradestyle.css">
 </head>
 <body>
-    <p>Add a product</p>
-    <form method="POST" action="admin.php">
-        <label>Name:</label>
-        <input type="text" name="productName">
-        <label>Size:</label>
-        <input type="text" name="productSize">
-        <label>Price:<label>
-        <input type="number" name="productPrice"><br>
-        <label>Description:</label>
-        <textarea name="productDescription" rows="3" cols="40"></textarea>
-        <label>Ingredients:</label>
-        <textarea name="productIngredients" rows="3" cols="40"></textarea><br>
-        <label>Image:</label>
-        <input type="file" name="productImage"><br>
-        <input type="submit" name="submit">
+
+    <form method="POST" action="admin.php" class="container mt-5" enctype="multipart/form-data">
+        <fieldset class="border p-4 rounded">
+            <legend class="float-none w-auto px-2 rounded">Add product</legend>
+            <div class="row mb-3">
+                <div class="col">
+                    <label>Name:</label>
+                    <input type="text" name="productName">
+                </div>
+                <div class=" col">
+                    <label>Size:</label>
+                    <input type="text" name="productSize">
+                </div>
+                <div class="col">
+                    <label>Price:</label>
+                    <input type="number" name="productPrice"  step="0.01"> €<br>
+                </div>
+            </div>
+            <div class="row mb-3">
+                <div class="col">
+                    <label>Description:</label>
+                    <textarea name="productDescription" rows="3" cols="40"></textarea>
+                </div>
+                <div class="col">
+                    <label>Ingredients:</label>
+                    <textarea name="productIngredients" rows="3" cols="40"></textarea><br>
+                </div>
+            </div>
+                <div class="mb-3">
+                    <label>Image:</label>
+                    <input type="file" name="productImage"><br>
+                </div>
+                <input type="submit" name="submit">
+        </fieldset>
     </form>
 
 

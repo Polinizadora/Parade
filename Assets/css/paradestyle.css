@@ -134,15 +134,16 @@ ul {
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 150px 0;
 }
 
 .products-case {
-    display:flex;
-    flex-direction: row;
-    padding-top: 70px;
-    gap: 50px;   
+    padding-top: 70px; 
     margin-bottom: 50px; 
+}
+
+.product-box {
+    display: flex;
+    justify-content: center;
 }
 
 .perfume {
@@ -153,7 +154,7 @@ ul {
     padding: 30px 30px 20px 30px;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: space-between; 
 }
 
 .perfume img {
@@ -189,19 +190,24 @@ ul {
 
 .socials {
     margin-left: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
 }
 
 a {
     text-decoration: none;
     color: inherit;
+    display: block;
 }
 
 /* Catalogue page */
-.catalogue, .account, .product {
-    padding: 100px;
-}
-
 .product-image {
     height: 150px;
     width: auto;
+}
+
+/* ADMIN PAGE */
+fieldset, legend {
+    background-color: #ab7d80;
 }

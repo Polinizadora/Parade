@@ -31,47 +31,46 @@ $result = $conn->query($sql);
     <link rel="stylesheet" href="Assets/css/paradestyle.css">
 </head>
 <body>
-    <!-- Header with menu and account -->
-    <header>
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icon menu-icon" id="menuButton">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
-        </svg>
+<!-- Header with menu and account -->
+<header>
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icon menu-icon" id="menuButton">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+    </svg>
 
-        <a href="account.html" class="account-icon">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icon account-icon">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
-        </svg>
-        </a>
-    </header>
-    <nav class="side-menu" id="sideMenu">
-        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icon menu-back" id="menuHide">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
-        </svg>
+    <a href="account.html" class="account-icon">
+    <svg xmlns="http://www.w3.org/20S00/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icon account-icon">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0ZM4.501 20.118a7.5 7.5 0 0 1 14.998 0A17.933 17.933 0 0 1 12 21.75c-2.676 0-5.216-.584-7.499-1.632Z" />
+    </svg>
+    </a>
+</header>
+<nav class="side-menu" id="sideMenu">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" class="icon menu-back" id="menuHide">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5 8.25 12l7.5-7.5" />
+    </svg>
 
-        <ul>
-            <li><a href="index.php">Home</a></li>
-            <li><a href="catalogue.php">Fragrances</a></li>
-            <li><a href="...">About</a></li>
-        </ul>
-    </nav>
-    <section class="catalogue">
-        <h2>Fragrances</h2>
-        <section class="latest-products">
+    <ul>
+        <li><a href="index.php">Home</a></li>
+        <li><a href="catalogue.php">Fragrances</a></li>
+        <li><a href="...">About</a></li>
+    </ul>
+</nav>
+<section class="container pt-5">
+    <h2 >Fragrances</h2>
+    <section class="latest-products">
         <h2>Our Latest Fragrances</h2>
-        <section class="products-case">
-        <?php while ($row = $result->fetch_assoc()) { ?>
-        <a href="product.php?id=<?= $row['productID'] ?>">
-            <section class="perfume">
-                <img src="<?= $row['productImage'] ?>" alt="<?= $row['productName'] ?>">
-                <p><?= $row['productName'] ?></p>
-            </section>
-        </a>
-        <?php } ?>
-
+        <section class="products-case row">
+            <?php while($row = $result -> fetch_assoc()){ ?>
+            <div class="product-box col-md-4 mb-5">
+                <a href="product.php?id=<?= $row['productID'] ?>" class="perfume">
+                        <img src="Assets/img/<?= $row['productImage'] ?>" alt="<?= $row['productName'] ?>">
+                        <p><?= $row['productName'] ?></p>
+                </a>
+            </div>
+            <?php } ?>           
         </section>
     </section>
-    </section>
-        <section class="footer">
+</section>
+    <section class="footer">
         <section class="policies">
             <p>Privacy Policy | Legal Terms | Cookies Policy</p>
         </section>

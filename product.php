@@ -55,10 +55,10 @@ $product = $result->fetch_assoc();
             <li><a href="...">About</a></li>
         </ul>
     </nav>
-    <section class="product">
+    <section class="product container pt-5">
         <h2><?= $product['productName'] ?></h2>
-        <img src="<?= $product['productImage'] ?>" class="product-image">
-        <p><?= $product['productPrice'], " ", $product['productSize'] ?></p>
+        <img src="Assets/img/<?= $product['productImage'] ?>" class="product-image">
+        <p><?= $product['productPrice'], " € ", $product['productSize'] ?></p>
         <p><?= $product['productDescription'] ?></p>
         <p><?= $product['productIngredients'] ?></p>
     </section>

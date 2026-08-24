@@ -8,6 +8,6 @@ Full-stack practice website built (PHP, MySQL, JS, Bootstrap) featuring form han
 - **Responsive Design:** Styled using Bootstrap 5 and custom CSS for layout consistency across screens.
 
 ### Tech Stack
-- **Frontend:** HTML%, CSS3, Bootstrap 5, JavaScript (DOM manipulation)
+- **Frontend:** HTML5, CSS3, Bootstrap 5, JavaScript (DOM manipulation)
 - **Bachend:** PHP
 - **Database:** MySQL

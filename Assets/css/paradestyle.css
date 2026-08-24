@@ -211,3 +211,16 @@ a {
 fieldset, legend {
     background-color: #ab7d80;
 }
+
+table {
+    width: 100%;
+}
+
+tr:nth-child(even) {
+    background-color: #ab7d80a3;
+}
+
+td, th {
+    border-right: 1px solid #868282;
+    padding: 5px 5px 5px 10px;
+}

@@ -12,6 +12,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     $size = $_POST['productSize'];
     $price = $_POST['productPrice'];
     $description = $_POST['productDescription'];
+    $ingredients = $_POST['productIngredients'];
 
     // File upload
     $imageName = $_FILES['productImage']['name'];
@@ -20,18 +21,27 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     // Move image to your folder
     move_uploaded_file($imageTmp, "Assets/img/" . $imageName);
 
-    $sql = "INSERT INTO products(productName, productSize, productPrice, productDescription, productIngredients, productImage)
-    VALUES(?,?,?,?,?,?)";
+    if (!empty($name) && !empty($size) && !empty($price) && !empty($description) && !empty($ingredients) && !empty($imageName)) {
+        $sql = "INSERT INTO products(productName, productSize, productPrice, productDescription, productIngredients, productImage)
+        VALUES(?,?,?,?,?,?)";
 
-    $stmt = $conn -> prepare($sql);
-    $stmt -> bind_param("ssdsss", $name, $size, $price, $description, $ingredients, $imageName);
+        $stmt = $conn -> prepare($sql);
+        $stmt -> bind_param("ssdsss", $name, $size, $price, $description, $ingredients, $imageName);
 
-    if ($stmt->execute()) {
-        echo "<p class='text-success'> Added successfully. </p>";
-    } else {
-        echo "<p class='text-danger'> Error: " . $stmt->error . "</p>";
+        if ($stmt->execute()) {
+            echo "<p class='text-success'> Added successfully. </p>";
+        } else {
+            echo "<p class='text-danger'> Error: " . $stmt->error . "</p>";
+        }        
+
+        // Redirect to prevent form resubmission
+        header("Location: " . $_SERVER['PHP_SELF']);
+        exit();
     }
 }
+
+// Mofifying or deleting products from the database
+ 
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -63,15 +73,15 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
             <div class="row mb-3">
                 <div class="col">
                     <label>Name:</label>
-                    <input type="text" name="productName">
+                    <input type="text" name="productName" required>
                 </div>
                 <div class=" col">
                     <label>Size:</label>
-                    <input type="text" name="productSize">
+                    <input type="text" name="productSize" required>
                 </div>
                 <div class="col">
                     <label>Price:</label>
-                    <input type="number" name="productPrice"  step="0.01"> €<br>
+                    <input type="number" name="productPrice"  step="0.01" required> €<br>
                 </div>
             </div>
             <div class="row mb-3">
@@ -81,7 +91,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
                 </div>
                 <div class="col">
                     <label>Ingredients:</label>
-                    <textarea name="productIngredients" rows="3" cols="40"></textarea><br>
+                    <textarea name="productIngredients" rows="3" cols="40" required></textarea><br>
                 </div>
             </div>
                 <div class="mb-3">
@@ -92,6 +102,17 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         </fieldset>
     </form>
 
+    <h2 class="container mt-5">All products</h2>
+    <table class="container mt-4 mb-5">
+        <tr>
+            <th>Name</th> <th>Size</th> <th>Price</th> <th>Description</th> <th>Ingredients</th> <th>Image</th>
+        </tr>
+        <?php while($row = $products -> fetch_assoc()){ ?>
+        <tr>
+            <td><?=  $row['productName'] ?></td> <td><?=  $row['productSize'] ?></td> <td><?=  $row['productPrice'] ?></td> <td><?=  $row['productDescription'] ?></td> <td><?=  $row['productIngredients'] ?></td> <td><?=  $row['productImage'] ?></td>
+        </tr>
+        <?php } ?>
+    </table>
 
 <script src="Assets/script/paradescript.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>

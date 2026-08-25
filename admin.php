@@ -22,10 +22,10 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     move_uploaded_file($imageTmp, "Assets/img/" . $imageName);
 
     if (!empty($name) && !empty($size) && !empty($price) && !empty($description) && !empty($ingredients) && !empty($imageName)) {
-        $sql = "INSERT INTO products(productName, productSize, productPrice, productDescription, productIngredients, productImage)
+        $insertProductSQL = "INSERT INTO products(productName, productSize, productPrice, productDescription, productIngredients, productImage)
         VALUES(?,?,?,?,?,?)";
 
-        $stmt = $conn -> prepare($sql);
+        $stmt = $conn -> prepare($insertProductSQL);
         $stmt -> bind_param("ssdsss", $name, $size, $price, $description, $ingredients, $imageName);
 
         if ($stmt->execute()) {
@@ -40,8 +40,23 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     }
 }
 
-// Mofifying or deleting products from the database
- 
+// Deleting products from the database
+    if (isset($_GET['delete'])){
+        $id = intval($_GET['delete']);
+        $deleteProductSQL = "DELETE FROM products WHERE productID = ?";
+
+        $stmt = $conn->prepare($deleteProductSQL);
+        $stmt -> bind_param("i", $id);
+        
+        if ($stmt->execute()) {
+            echo "Record deleted successfully";
+        } else {
+            echo "Error deleting record: " . $conn->error;
+        }
+
+        header("Location: " . $_SERVER['PHP_SELF']);
+        exit();
+    }
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -105,13 +120,21 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
     <h2 class="container mt-5">All products</h2>
     <table class="container mt-4 mb-5">
         <tr>
-            <th>Name</th> <th>Size</th> <th>Price</th> <th>Description</th> <th>Ingredients</th> <th>Image</th>
+            <th></th> <th>Name</th> <th>Size</th> <th>Price</th> <th>Description</th> <th>Ingredients</th> <th>Image</th> <th></th>
         </tr>
         <?php while($row = $products -> fetch_assoc()){ ?>
         <tr>
-            <td><?=  $row['productName'] ?></td> <td><?=  $row['productSize'] ?></td> <td><?=  $row['productPrice'] ?></td> <td><?=  $row['productDescription'] ?></td> <td><?=  $row['productIngredients'] ?></td> <td><?=  $row['productImage'] ?></td>
+            <td> <button type="submit" name="edit" class="btn btn-outline-secondary">Edit</button> </td> 
+            <td><?=  $row['productName'] ?></td> 
+            <td><?=  $row['productSize'] ?></td> 
+            <td><?=  $row['productPrice'] ?></td> 
+            <td><?=  $row['productDescription'] ?></td> 
+            <td><?=  $row['productIngredients'] ?></td> 
+            <td><?=  $row['productImage'] ?></td> 
+            <td> <a href="admin.php?delete=<?= $row['productID'] ?>" class="btn btn-danger" onclick="return confirm('Delete this item?');">Delete</a> </td>
         </tr>
         <?php } ?>
+
     </table>
 
 <script src="Assets/script/paradescript.js"></script>

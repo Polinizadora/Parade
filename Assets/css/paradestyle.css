@@ -216,11 +216,21 @@ table {
     width: 100%;
 }
 
-tr:nth-child(even) {
+th {
     background-color: #ab7d80a3;
+}
+
+tr:nth-child(even) {
+    background-color: #d3b8baa3;
 }
 
 td, th {
     border-right: 1px solid #868282;
     padding: 5px 5px 5px 10px;
+}
+
+table {
+    border: 1px solid #868282;
+    border-radius: 10px;
+    overflow: hidden;
 }

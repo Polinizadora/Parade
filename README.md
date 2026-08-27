@@ -1,5 +1,5 @@
 # Parade
-Full-stack practice website built (PHP, MySQL, JS, Bootstrap) featuring form handling, product management and responsive design.
+Full-stack practice perfume website built (PHP, MySQL, JS, Bootstrap) featuring form handling, product management and responsive design.
 
 ### Key Features & Learning Focus
 - **Full-Stack Integration:** Connects an HTML/Bootstrap frontend to a PHP backend and MySQL database.

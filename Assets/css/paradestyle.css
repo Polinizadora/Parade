@@ -79,6 +79,13 @@ ul {
     margin-bottom: 20px;
 }
 
+.side-menu a:hover {
+    background-color:#9d595c;
+    font-size: 20px;
+    padding: 5px 0px 5px 10px;
+    border-radius: 8px;
+}
+
 .menu-back {
     float: right;
 }
@@ -233,4 +240,8 @@ table {
     border: 1px solid #868282;
     border-radius: 10px;
     overflow: hidden;
+}
+
+.modify-form input:not(.submit), .input-group {
+    width: 40%;
 }

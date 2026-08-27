@@ -88,32 +88,38 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
             <div class="row mb-3">
                 <div class="col">
                     <label>Name:</label>
-                    <input type="text" name="productName" required>
+                    <input type="text" class="form-control" name="productName" required>
                 </div>
                 <div class=" col">
                     <label>Size:</label>
-                    <input type="text" name="productSize" required>
+                    <input type="text" class="form-control" name="productSize" required>
                 </div>
                 <div class="col">
                     <label>Price:</label>
-                    <input type="number" name="productPrice"  step="0.01" required> €<br>
+                    <div class="input-group">
+                        <input type="number" class="form-control" name="productPrice"  step="0.01" required><span class="input-group-text border-0">€</span>
+                    </div>
                 </div>
             </div>
             <div class="row mb-3">
                 <div class="col">
                     <label>Description:</label>
-                    <textarea name="productDescription" rows="3" cols="40"></textarea>
+                    <textarea class="form-control" name="productDescription" rows="3" cols="40"></textarea>
                 </div>
                 <div class="col">
                     <label>Ingredients:</label>
-                    <textarea name="productIngredients" rows="3" cols="40" required></textarea><br>
+                    <textarea class="form-control" name="productIngredients" rows="3" cols="40" required></textarea><br>
                 </div>
             </div>
                 <div class="mb-3">
                     <label>Image:</label>
-                    <input type="file" name="productImage"><br>
+                    <input class="form-control" type="file" name="productImage"><br>
                 </div>
-                <input type="submit" name="submit">
+
+                <div style="float: right">
+                    <input type="button" class="btn btn-secondary" value="cancel">
+                    <input type="submit" class="btn btn-dark" name="submit" name="submit">
+                </div>
         </fieldset>
     </form>
 
@@ -124,7 +130,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST"){
         </tr>
         <?php while($row = $products -> fetch_assoc()){ ?>
         <tr>
-            <td> <button type="submit" name="edit" class="btn btn-outline-secondary">Edit</button> </td> 
+            <td> <a href="modify.php?id=<?= $row['productID'] ?>"  class="btn btn-outline-secondary">Edit</a> </td> 
             <td><?=  $row['productName'] ?></td> 
             <td><?=  $row['productSize'] ?></td> 
             <td><?=  $row['productPrice'] ?></td> 
